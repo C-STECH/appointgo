@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appoint Go | Gestión Inteligente de Citas</title>
+<link rel="icon" type="image/x-icon" href="favicon.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --text-color: #ffffff;
+            --accent-color: #ffffff;
+            --border-color: #333333;
+            --status-blue: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.9);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--text-color);
+            padding: 0.5rem 1.2rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 5% 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        /* Screenshots Grid */
+        .showcase {
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .screenshot-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            filter: grayscale(0.2);
+            transition: 0.5s;
+        }
+
+        .screenshot-card img:hover {
+            filter: grayscale(0);
+        }
+
+        .screenshot-card h3 {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background: #000;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-left: 3px solid #fff;
+            padding-left: 15px;
+        }
+
+        .feature-item p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing/Chat Note */
+        .chat-promo {
+            margin-top: 50px;
+            padding: 30px;
+            border: 1px dashed #444;
+            text-align: center;
+            background: #0a0a0a;
+        }
+
+        .badge {
+            background: #fff;
+            color: #000;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 5% 30px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+       <div class="logo" style="display: flex; align-items: center;">
+    <img src="logo.png" alt="Appoint Go Logo" style="height: 40px; width: auto; filter: invert(0);">
+    <span style="margin-left: 10px;">Appoint Go</span>
+</div>
+          </header>
+    <section class="hero">
+        <h1>Adiós al desorden de WhatsApp.</h1>
+        <p>La plataforma integral para gestionar sucursales, staff y clientes en un solo lugar. Sincronización nativa con Google Calendar y control total de tu negocio.</p>
+       <a href="https://www.instagram.com/robe.dev/" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="btn-outline" 
+   style="padding: 1rem 2.5rem; background: white; color: black; text-decoration: none; display: inline-block;">
+   Agendar Demo
+</a>
+    </section>
+
+    <section class="showcase">
+        <div class="screenshot-card">
+            <img src="dashboard.jpeg" alt="Admin Dashboard Appoint Go">
+            <h3>Admin Dashboard • Vista Global</h3>
+        </div>
+        <div class="screenshot-card">
+            <img src="appointments.jpeg" alt="Gestión de Citas">
+            <h3>Appointments • Control de Estados</h3>
+        </div>
+        <div class="screenshot-card">
+            <img src="branches.jpeg" alt="Sucursales y Staff">
+            <h3>Staff & Branches • Multisupervisión</h3>
+        </div>
+        <div class="screenshot-card">
+            <img src="client profile.jpeg" alt="Perfil de Cliente">
+            <h3>Client Experience • Historial y Stats</h3>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2 class="section-title">Diseñado para crecer</h2>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3>Control Administrativo</h3>
+                <p>Gestiona múltiples sucursales, define horarios de apertura y configura "Smart Buffers" (tiempos de preparación) entre citas. Bloquea calendarios ante emergencias con un solo clic.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Portal del Staff</h3>
+                <p>Los artistas pueden gestionar sus propios estados (Pending, In Progress, Completed). Sistema de bloqueo por vacaciones o incapacidad con actualización de disponibilidad en tiempo real.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Experiencia del Cliente</h3>
+                <p>Login con Google para sincronización automática. Los clientes pueden agendar por sucursal y artista favorito, visualizando sus horas totales contratadas y estadísticas personales.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Escaparate Público</h3>
+                <p>Páginas integradas de Home, Staff Gallery y perfiles de Artistas para que tus nuevos clientes conozcan tu trabajo antes de agendar.</p>
+            </div>
+        </div>
+
+        <div class="chat-promo">
+            <p><strong>NUEVO:</strong> Módulo de Chat integrado para comunicación directa con clientes.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #888;">Disponible en planes anuales o activación mensual por $50.</p>
+        </div>
+    </section>
+
+    <section class="showcase">
+        <div class="screenshot-card">
+            <img src="admin profile.jpeg" alt="Configuración de Sucursal">
+            <h3>Business Profile • Configuración de Disponibilidad</h3>
+        </div>
+        <div class="screenshot-card">
+            <img src="login.jpeg" alt="Login Appoint Go">
+            <h3>Secure Access • Google Auth</h3>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Appoint Go. Todos los derechos reservados.</p>
+        <p style="margin-top: 10px;">Managed Sucursals, Resources and Service Availability.</p>
+    </footer>
+
+</body>
+</html>
